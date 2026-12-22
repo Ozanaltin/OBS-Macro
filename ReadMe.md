@@ -87,3 +87,8 @@ Feel free to fork this repository and submit pull requests with enhancements or 
 ## License
 This project is licensed under the MIT License. See `LICENSE` for details.
 
+## Support this project
+
+If OBS Macro helped you, you can support my work with an optional tip.
+
+[☕ Buy me a coffee](https://buymeacoffee.com/ozanaltin)
