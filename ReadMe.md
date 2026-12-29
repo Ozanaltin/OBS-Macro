@@ -8,7 +8,7 @@ This project provides macros for automating OBS Studio with any programmable key
 
 ## Features
 - **Start OBS Minimized**:
-  - Prevents multiple OBS instances from running.
+  - Skips launch when the process check finds an existing `obs64.exe` instance. Simultaneous key presses can still race.
   - Launches OBS minimized to the tray.
 
 - **Toggle Recording**:
@@ -35,6 +35,9 @@ git clone https://github.com/Ozanaltin/OBS-Macro.git
 
 ### Step 2: Choose `StartOBS.bat` as an Executable App for Your Macro
 ![Start OBS Macro](Screenshots/StartOBS.PNG)
+
+The launcher looks for the standard 64-bit OBS installation. For a custom install, edit only the `OBS_DIR` assignment in `StartOBS.bat`. Use the full folder containing `obs64.exe`, without a trailing backslash. Keep the quotes around the assignment.
+
 1. Open your keyboard or macro software (e.g., Logitech G HUB, Razer Synapse).
 2. Create a new macro or assign a key.
 3. Set the macro action to **Run a Program** or equivalent.
@@ -73,9 +76,12 @@ git clone https://github.com/Ozanaltin/OBS-Macro.git
 ---
 
 ## Troubleshooting
-- Ensure the `StartOBS.bat` script points to the correct OBS Studio installation path.
+- To see launcher errors, run `call StartOBS.bat` from the project folder in Command Prompt. On the next line, run `echo %ERRORLEVEL%`.
+- Code 2 means the configured executable was missing. Code 1 means `start` reported a failure. Code 0 means OBS was detected or the launch request was accepted. Check the tray and open OBS to confirm it is responsive before recording.
+- After the first launch, call the script again. Confirm that no second instance opens and that both calls return to the prompt.
 - Verify that the OBS hotkey configuration matches the macro setup in your software.
-- If `curl` commands are needed for advanced functionality, ensure `curl` is installed and added to your PATH.
+
+Offline checks for contributors run with `python3 tests/test_launcher.py` from the repository root. They inspect the batch source and substitute sample paths without running Windows or OBS.
 
 ---
 
